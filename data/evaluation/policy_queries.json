@@ -1,0 +1,172 @@
+[
+  {
+    "query": "Where can I track my shipment?",
+    "relevant_sections": [
+      "DT-DEL-01"
+    ]
+  },
+  {
+    "query": "Why is my order delayed?",
+    "relevant_sections": [
+      "DT-DEL-02"
+    ]
+  },
+  {
+    "query": "My order is five days overdue. What should I do?",
+    "relevant_sections": [
+      "DT-DEL-03"
+    ]
+  },
+  {
+    "query": "My keyboard arrived but the mouse may be shipping separately. What should I check?",
+    "relevant_sections": [
+      "DT-DEL-04"
+    ]
+  },
+  {
+    "query": "My card shows two payments for one order.",
+    "relevant_sections": [
+      "DT-PAY-01"
+    ]
+  },
+  {
+    "query": "Can I get a refund if my parcel is confirmed lost?",
+    "relevant_sections": [
+      "DT-PAY-02"
+    ]
+  },
+  {
+    "query": "How long will my refund take?",
+    "relevant_sections": [
+      "DT-PAY-03"
+    ]
+  },
+  {
+    "query": "My refund has not arrived after ten business days. Is this normal and how do I trace it?",
+    "relevant_sections": [
+      "DT-PAY-03",
+      "DT-PAY-04"
+    ]
+  },
+  {
+    "query": "I see a purchase I never made on my bank statement.",
+    "relevant_sections": [
+      "DT-PAY-05"
+    ]
+  },
+  {
+    "query": "Can you find my order using just my customer ID?",
+    "relevant_sections": [
+      "DT-AUTH-01"
+    ]
+  },
+  {
+    "query": "I forgot my password.",
+    "relevant_sections": [
+      "DT-AUTH-02"
+    ]
+  },
+  {
+    "query": "I lost my authenticator phone and cannot get a code.",
+    "relevant_sections": [
+      "DT-AUTH-03"
+    ]
+  },
+  {
+    "query": "Someone changed my sign-in email without permission.",
+    "relevant_sections": [
+      "DT-AUTH-04"
+    ]
+  },
+  {
+    "query": "I want my personal data deleted.",
+    "relevant_sections": [
+      "DT-AUTH-05"
+    ]
+  },
+  {
+    "query": "My parcel says delivered but I never received it.",
+    "relevant_sections": [
+      "DT-MIS-01"
+    ]
+  },
+  {
+    "query": "The box was empty when I opened it.",
+    "relevant_sections": [
+      "DT-MIS-02"
+    ]
+  },
+  {
+    "query": "My keyboard arrived broken.",
+    "relevant_sections": [
+      "DT-MIS-03"
+    ]
+  },
+  {
+    "query": "The carrier returned my parcel to the sender.",
+    "relevant_sections": [
+      "DT-MIS-04"
+    ]
+  },
+  {
+    "query": "I changed my mind. How long do I have to send my headphones back?",
+    "relevant_sections": [
+      "DT-RET-01"
+    ]
+  },
+  {
+    "query": "Who pays shipping when I return my purchase?",
+    "relevant_sections": [
+      "DT-RET-02"
+    ]
+  },
+  {
+    "query": "Can I exchange a gift without seeing the original payment details?",
+    "relevant_sections": [
+      "DT-RET-03"
+    ]
+  },
+  {
+    "query": "My webcam stopped working after four months. Is it covered?",
+    "relevant_sections": [
+      "DT-RET-04"
+    ]
+  },
+  {
+    "query": "Can I cancel my order before shipping?",
+    "relevant_sections": [
+      "DT-ORD-01"
+    ]
+  },
+  {
+    "query": "Can I stop a delivery that already left the warehouse?",
+    "relevant_sections": [
+      "DT-ORD-02"
+    ]
+  },
+  {
+    "query": "I need to change the shipping address.",
+    "relevant_sections": [
+      "DT-ORD-03"
+    ]
+  },
+  {
+    "query": "I accidentally placed two identical orders.",
+    "relevant_sections": [
+      "DT-ORD-04"
+    ]
+  },
+  {
+    "query": "When will my backordered device ship?",
+    "relevant_sections": [
+      "DT-ORD-05"
+    ]
+  },
+  {
+    "query": "My parcel is a week late. Why is it delayed and what happens next?",
+    "relevant_sections": [
+      "DT-DEL-02",
+      "DT-DEL-03"
+    ]
+  }
+]

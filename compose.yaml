@@ -1,0 +1,65 @@
+name: resolvepilot
+
+x-resolvepilot: &resolvepilot
+  image: resolvepilot:local
+  build: .
+  environment:
+    PGHOST: db
+    PGPORT: "5432"
+    PGDATABASE: ${PGDATABASE:-resolvepilot}
+    PGUSER: ${PGUSER:-postgres}
+    PGPASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-resolvepilot}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  setup:
+    <<: *resolvepilot
+    command: ["python", "setup_db.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *resolvepilot
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - model_cache:/home/resolvepilot/.cache/huggingface
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 3m
+      retries: 5
+
+volumes:
+  postgres_data:
+  model_cache:

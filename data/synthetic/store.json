@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "customers": [
+    "CUS-001",
+    "CUS-002"
+  ],
+  "orders": {
+    "ORD-1001": {
+      "customer_id": "CUS-001",
+      "product": "Wireless Keyboard",
+      "delivery_status": "delayed",
+      "expected_delivery_date": "2026-12-08"
+    },
+    "ORD-1002": {
+      "customer_id": "CUS-001",
+      "product": "USB Webcam",
+      "delivery_status": "delivered",
+      "expected_delivery_date": "2026-12-09"
+    },
+    "ORD-1003": {
+      "customer_id": "CUS-002",
+      "product": "Wireless Mouse",
+      "delivery_status": "in_transit",
+      "expected_delivery_date": "2026-12-12"
+    }
+  },
+  "customer_profiles": {
+    "CUS-001": {
+      "name": "Demo Customer One",
+      "email": "customer.one@example.com"
+    },
+    "CUS-002": {
+      "name": "Demo Customer Two",
+      "email": "customer.two@example.com"
+    }
+  },
+  "order_details": {
+    "ORD-1001": {
+      "amount_eur": 49.99,
+      "payment_status": "paid",
+      "delivered_at": null
+    },
+    "ORD-1002": {
+      "amount_eur": 39.99,
+      "payment_status": "paid",
+      "delivered_at": "2026-12-09"
+    },
+    "ORD-1003": {
+      "amount_eur": 24.99,
+      "payment_status": "paid",
+      "delivered_at": null
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {"query": "Who is the president of France?", "relevant_sections": []},
+  {"query": "How can I learn Python?", "relevant_sections": []},
+  {"query": "What is the weather today?", "relevant_sections": []},
+  {"query": "Do you offer student discounts?", "relevant_sections": []},
+  {"query": "Can I purchase a gift card?", "relevant_sections": []},
+  {"query": "Do you offer international shipping to Japan?", "relevant_sections": []},
+  {"query": "Which keyboard is best for gaming?", "relevant_sections": []}
+]

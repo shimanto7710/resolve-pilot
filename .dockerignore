@@ -1,0 +1,16 @@
+**
+!pyproject.toml
+!setup_agent.py
+!setup_db.py
+!resolvepilot/
+!resolvepilot/**/*.py
+!prompts/
+!prompts/*.txt
+!data/
+!data/policies/
+!data/policies/*.md
+!data/synthetic/
+!data/synthetic/store.json
+**/__pycache__/
+**/*.ipynb
+**/.env*
