@@ -5,15 +5,15 @@ from langchain_core.tools import tool
 
 from langchain_core.messages import AIMessage
 
-from resolvepilot.new_agent.agent_graph import AgentGraph
-from resolvepilot.new_agent.agent_settings import AgentSettings
-from resolvepilot.new_agent.session import AgentSession
-from resolvepilot.new_agent.llm_service import LLMService
+from agentdesk.new_agent.agent_graph import AgentGraph
+from agentdesk.new_agent.agent_settings import AgentSettings
+from agentdesk.new_agent.session import AgentSession
+from agentdesk.new_agent.llm_service import LLMService
 
 
 class SessionTests(unittest.TestCase):
     def setUp(self):
-        with patch("resolvepilot.new_agent.llm_service.ChatOllama"):
+        with patch("agentdesk.new_agent.llm_service.ChatOllama"):
             self.llm = LLMService(AgentSettings())
         self.model = Mock()
         self.llm.model.invoke = self.model.invoke
@@ -88,8 +88,8 @@ class SessionTests(unittest.TestCase):
         self.assertIsNone(self.session.current_state["order_id"])
 
     def test_order_id_reaches_tool_runtime(self):
-        from resolvepilot.new_agent.tools import build_tools
-        from resolvepilot.db.orders import LookupResult, LookupStatus
+        from agentdesk.new_agent.tools import build_tools
+        from agentdesk.db.orders import LookupResult, LookupStatus
         orders = Mock()
         orders.lookup.return_value = LookupResult(status=LookupStatus.UNAVAILABLE)
         self.session.agent = AgentGraph(self.llm, build_tools(orders, Mock()))
@@ -134,8 +134,8 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(messages[-1].text, "Why do you need my order number?")
 
     def test_only_verified_order_reaches_history(self):
-        from resolvepilot.db.orders import LookupResult, LookupStatus, OrderFacts
-        from resolvepilot.new_agent.tools import build_tools
+        from agentdesk.db.orders import LookupResult, LookupStatus, OrderFacts
+        from agentdesk.new_agent.tools import build_tools
 
         orders = Mock()
         facts = OrderFacts(product="Keyboard", delivery_status="delayed",

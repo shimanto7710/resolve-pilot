@@ -50,7 +50,7 @@ class PolicyRAG:
     @classmethod
     def from_postgres(cls, db, model: str = "all-minilm",
                       base_url: str = "http://localhost:11434", **options) -> "PolicyRAG":
-        from resolvepilot.db.policies import PostgresPolicyRepository
+        from agentdesk.db.policies import PostgresPolicyRepository
 
         settings = RAGSettings(
             data_source="postgres",

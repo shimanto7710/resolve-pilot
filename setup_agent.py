@@ -1,15 +1,15 @@
-"""Initialize shared ResolvePilot resources once per application process."""
+"""Initialize shared AgentDesk resources once per application process."""
 
 import os
 
-from resolvepilot.db.connection import database_from_env
-from resolvepilot.db.history import PostgresHistoryRepository
-from resolvepilot.db.orders import PostgresOrderRepository
-from resolvepilot.new_agent.agent_graph import AgentGraph
-from resolvepilot.new_agent.agent_settings import AgentSettings
-from resolvepilot.new_agent.llm_service import LLMService
-from resolvepilot.new_agent.tools import build_tools
-from resolvepilot.rag import PolicyRAG
+from agentdesk.db.connection import database_from_env
+from agentdesk.db.history import PostgresHistoryRepository
+from agentdesk.db.orders import PostgresOrderRepository
+from agentdesk.new_agent.agent_graph import AgentGraph
+from agentdesk.new_agent.agent_settings import AgentSettings
+from agentdesk.new_agent.llm_service import LLMService
+from agentdesk.new_agent.tools import build_tools
+from agentdesk.rag import PolicyRAG
 
 
 def setup_agent(

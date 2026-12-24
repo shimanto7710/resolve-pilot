@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 
-from resolvepilot.app.main import app
+from agentdesk.app.main import app
 
 
 class ChatApiTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class ChatApiTests(unittest.TestCase):
         self.history.recent.return_value = []
         self.agent.settings.history_limit = 3
         self.agent.settings.max_reply_chars = 1000
-        self.enterContext(patch("resolvepilot.app.main.setup_agent", return_value=(self.agent, self.history)))
+        self.enterContext(patch("agentdesk.app.main.setup_agent", return_value=(self.agent, self.history)))
         self.client = self.enterContext(TestClient(app))
         self.get_ticket = self.enterContext(patch.object(app.state.tickets, "get"))
         self.ids = {"customer_id": "CUS-001", "ticket_id": "ticket"}
@@ -80,10 +80,10 @@ class ChatApiTests(unittest.TestCase):
 
     def test_graph_streams_tool_status_without_tool_contents(self):
         from langchain_core.runnables import RunnableLambda
-        from resolvepilot.new_agent.agent_graph import AgentGraph
-        from resolvepilot.new_agent.agent_settings import AgentSettings
-        from resolvepilot.new_agent.tools import build_tools
-        from resolvepilot.db.orders import LookupResult, LookupStatus
+        from agentdesk.new_agent.agent_graph import AgentGraph
+        from agentdesk.new_agent.agent_settings import AgentSettings
+        from agentdesk.new_agent.tools import build_tools
+        from agentdesk.db.orders import LookupResult, LookupStatus
 
         orders, rag, llm = Mock(), Mock(), Mock()
         orders.lookup.return_value = LookupResult(status=LookupStatus.UNAVAILABLE)

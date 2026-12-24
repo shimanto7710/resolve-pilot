@@ -1,12 +1,12 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
-from resolvepilot.db import Database, DatabaseConfig, DatabaseInfo
+from agentdesk.db import Database, DatabaseConfig, DatabaseInfo
 
 
 class DatabaseTests(unittest.TestCase):
     def setUp(self):
-        self.db = Database(DatabaseConfig("localhost", 5432, "resolvepilot", "postgres", "test"))
+        self.db = Database(DatabaseConfig("localhost", 5432, "agentdesk", "postgres", "test"))
 
     def test_connection_check(self):
         for row, version in [(("1.0.0",), "1.0.0"), (None, None)]:
@@ -14,10 +14,10 @@ class DatabaseTests(unittest.TestCase):
                 connection = connect.return_value.__enter__.return_value
                 connection.closed = True
                 connection.execute.return_value.fetchone.side_effect = [
-                    ("resolvepilot", "postgres"), row
+                    ("agentdesk", "postgres"), row
                 ]
                 info = self.db.check_connection()
-                self.assertEqual(info, DatabaseInfo("resolvepilot", "postgres", version, True))
+                self.assertEqual(info, DatabaseInfo("agentdesk", "postgres", version, True))
                 connect.assert_called_once()
                 connect.return_value.__exit__.assert_called_once()
 

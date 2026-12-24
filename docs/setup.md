@@ -1,4 +1,4 @@
-# Running ResolvePilot
+# Running AgentDesk
 
 Existing installations should keep the current database name in `PGDATABASE` and reinstall the editable package with `python -m pip install -e ".[db]"`. Restart notebook kernels after upgrading. If you have existing Compose volumes, set `COMPOSE_PROJECT_NAME` to the original project name to reuse them.
 
@@ -32,7 +32,7 @@ ollama pull all-minilm
 python setup_db.py
 ```
 
-Start the API with `python -m uvicorn resolvepilot.app.main:app --reload` or open the [agent notebook](../resolvepilot/new_agent/agent_notebook.ipynb) with the project environment. Run setup once and create a session for a demo customer. Rerun the message cell for each turn. To resume a conversation, use the same customer and ticket IDs.
+Start the API with `python -m uvicorn agentdesk.app.main:app --reload` or open the [agent notebook](../agentdesk/new_agent/agent_notebook.ipynb) with the project environment. Run setup once and create a session for a demo customer. Rerun the message cell for each turn. To resume a conversation, use the same customer and ticket IDs.
 
 ## Stream chat progress
 
@@ -64,10 +64,10 @@ Validation and ticket errors use normal HTTP responses before streaming starts. 
 
 The flags are mutually exclusive. Each run uses one transaction. Failures roll back the entire run. Existing store records are preserved. For production use `--schema-only` then `--policies-only` to avoid demo data.
 
-For local development copy `.env.example` to `.env` in the project root if it does not exist. Set `PGPASSWORD` there and keep the file private. The notebook and setup command read it at initialization. Environment variables take precedence. With a blank password the commands prompt in an interactive terminal. Defaults are localhost, port 5432, database resolvepilot and user postgres. Override with PGHOST, PGPORT, PGDATABASE and PGUSER. For unattended runs use a protected PGPASSFILE and a dedicated database role. The sync job needs schema and data write access. The API reads orders and policies and writes customers, tickets and conversation turns. Keep passwords out of source control.
+For local development copy `.env.example` to `.env` in the project root if it does not exist. Set `PGPASSWORD` there and keep the file private. The notebook and setup command read it at initialization. Environment variables take precedence. With a blank password the commands prompt in an interactive terminal. Defaults are localhost, port 5432, database agentdesk and user postgres. Override with PGHOST, PGPORT, PGDATABASE and PGUSER. For unattended runs use a protected PGPASSFILE and a dedicated database role. The sync job needs schema and data write access. The API reads orders and policies and writes customers, tickets and conversation turns. Keep passwords out of source control.
 
 - After syncing policy edits, recreate the RAG object to refresh the in-memory BM25 corpus and stored embeddings. The separate directory demo embeds Markdown files at startup.
-- Sync creates missing tables and upserts the full Markdown body and metadata, then writes both vectors for new or changed sections in a single batch transaction. Existing tables must match `resolvepilot/db/schema.py`. Use stable policy IDs and section headings like `## DT-DEL-02 | Delay`.
+- Sync creates missing tables and upserts the full Markdown body and metadata, then writes both vectors for new or changed sections in a single batch transaction. Existing tables must match `agentdesk/db/schema.py`. Use stable policy IDs and section headings like `## DT-DEL-02 | Delay`.
 - Only the sections missing from a submitted policy are deleted. Omitting an entire file keeps its policy searchable. Review and retire obsolete policies explicitly.
 - The cache compares content hash, heading and RAG_MODEL. Use a distinct model tag for new weights. Use the same model for sync and search. Changing vector dimension requires a migration.
 - PostgreSQL stores the vectors. Cosine search, BM25 and reranking run locally from the startup snapshot. No document embedding calls are needed at startup in postgres mode. Query embedding still requires Ollama.
@@ -75,8 +75,8 @@ For local development copy `.env.example` to `.env` in the project root if it do
 For a direct Python query after syncing:
 
 ```python
-from resolvepilot.db.connection import database_from_env
-from resolvepilot.rag import PolicyRAG, PolicyRetriever
+from agentdesk.db.connection import database_from_env
+from agentdesk.rag import PolicyRAG, PolicyRetriever
 
 rag = PolicyRAG.from_postgres(database_from_env())
 documents = PolicyRetriever(rag=rag).invoke("Why is my order delayed?")

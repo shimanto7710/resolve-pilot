@@ -1,21 +1,21 @@
-"""Set up ResolvePilot tables, demo records and policy embeddings."""
+"""Set up AgentDesk tables, demo records and policy embeddings."""
 
 import argparse
 import os
 from pathlib import Path
 
-from resolvepilot.db.connection import Database, database_from_env
-from resolvepilot.db.schema import create_policy_tables, create_store_tables
-from resolvepilot.db.seed import seed_store
+from agentdesk.db.connection import Database, database_from_env
+from agentdesk.db.schema import create_policy_tables, create_store_tables
+from agentdesk.db.seed import seed_store
 
 
 def build_ingestion_service(db: Database):
     from langchain_ollama import OllamaEmbeddings
 
-    from resolvepilot.db.policies import PostgresPolicyRepository
-    from resolvepilot.rag.ingestion import PolicyIngestionService
-    from resolvepilot.rag.data_process import DocumentProcessor
-    from resolvepilot.rag.rag_settings import RAGSettings
+    from agentdesk.db.policies import PostgresPolicyRepository
+    from agentdesk.rag.ingestion import PolicyIngestionService
+    from agentdesk.rag.data_process import DocumentProcessor
+    from agentdesk.rag.rag_settings import RAGSettings
 
     path = Path(__file__).resolve().parent / os.getenv(
         "RAG_POLICY_DIR", "data/policies"

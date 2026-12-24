@@ -1,4 +1,4 @@
-"""Run from the project root with python -m resolvepilot.rag.evaluation."""
+"""Run from the project root with python -m agentdesk.rag.evaluation."""
 
 import json
 from pathlib import Path
@@ -107,8 +107,8 @@ class RetrievalEvaluator:
 
 
 if __name__ == "__main__":
-    from resolvepilot.db.connection import database_from_env
-    from resolvepilot.db.policies import PostgresPolicyRepository
+    from agentdesk.db.connection import database_from_env
+    from agentdesk.db.policies import PostgresPolicyRepository
     from .data_process import DocumentProcessor
     from .rag_settings import RAGSettings
 

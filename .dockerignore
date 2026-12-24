@@ -2,8 +2,8 @@
 !pyproject.toml
 !setup_agent.py
 !setup_db.py
-!resolvepilot/
-!resolvepilot/**/*.py
+!agentdesk/
+!agentdesk/**/*.py
 !prompts/
 !prompts/*.txt
 !data/

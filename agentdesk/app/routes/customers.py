@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException, Request, status
 from psycopg import OperationalError
 
-from resolvepilot.app.schemas import CreateCustomerRequest
-from resolvepilot.db.customers import Customer, PostgresCustomerRepository
+from agentdesk.app.schemas import CreateCustomerRequest
+from agentdesk.db.customers import Customer, PostgresCustomerRepository
 
 router = APIRouter(prefix="/customers", tags=["Customers"])
 

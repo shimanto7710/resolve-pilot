@@ -3,7 +3,7 @@ import re
 from langchain_core.runnables import RunnableConfig
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 
-from resolvepilot.db.history import PostgresHistoryRepository
+from agentdesk.db.history import PostgresHistoryRepository
 
 from .agent_graph import AgentGraph
 from .agent_state import AgentState

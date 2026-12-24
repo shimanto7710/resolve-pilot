@@ -3,7 +3,7 @@ from langgraph.graph import MessagesState
 from langchain_core.documents import Document
 from pydantic import BaseModel
 
-from resolvepilot.db.orders import OrderFacts
+from agentdesk.db.orders import OrderFacts
 
 
 class VerifiedOrder(BaseModel, frozen=True):

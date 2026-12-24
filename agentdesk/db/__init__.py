@@ -1,4 +1,4 @@
-"""Database utilities for ResolvePilot."""
+"""Database utilities for AgentDesk."""
 
 from .connection import Database, DatabaseConfig, DatabaseInfo
 

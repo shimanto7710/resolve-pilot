@@ -1,6 +1,6 @@
-# ResolvePilot
+# AgentDesk
 
-ResolvePilot is a customer support API for a fictional electronics store. It uses
+AgentDesk is a customer support API for a fictional electronics store. It uses
 a LangGraph agent to look up orders, search store policies and answer follow-up
 questions on the same ticket.
 
@@ -33,7 +33,7 @@ flowchart LR
     F --> G[Chat response]
 ```
 
-The [policy pipeline](resolvepilot/rag/pipeline.py) combines BM25 and cosine
+The [policy pipeline](agentdesk/rag/pipeline.py) combines BM25 and cosine
 rankings using reciprocal rank fusion. A cross-encoder reranks the candidates
 before a relevance filter selects the evidence. The policy collection is small
 enough to search in memory. PostgreSQL stores the chunks and vectors so the
@@ -86,7 +86,7 @@ for question in ["Where is ORD-1001?", "What does your policy say about overdue 
 
 The first answer should identify a delayed Wireless Keyboard. The second question tests whether the agent can use policy evidence on the same ticket. For live progress, send the same request to `POST /chat/stream`. It emits status events during tool calls and one final reply after the conversation is saved.
 
-[Explore the API](http://127.0.0.1:8000/docs) · [Setup and streaming guide](docs/setup.md) · [Agent notebook](resolvepilot/new_agent/agent_notebook.ipynb)
+[Explore the API](http://127.0.0.1:8000/docs) · [Setup and streaming guide](docs/setup.md) · [Agent notebook](agentdesk/new_agent/agent_notebook.ipynb)
 
 ## AWS deployment
 
@@ -102,10 +102,10 @@ open. The API needs access to both a chat model and an embedding model.
 
 | Path | Responsibility |
 |---|---|
-| [resolvepilot/app](resolvepilot/app/) | REST endpoints and streaming callbacks |
-| [resolvepilot/new_agent](resolvepilot/new_agent/) | Agent graph, tool calls and conversation history |
-| [resolvepilot/rag](resolvepilot/rag/) | Policy ingestion, retrieval and evaluation |
-| [resolvepilot/db](resolvepilot/db/) | Schema and PostgreSQL repositories |
+| [agentdesk/app](agentdesk/app/) | REST endpoints and streaming callbacks |
+| [agentdesk/new_agent](agentdesk/new_agent/) | Agent graph, tool calls and conversation history |
+| [agentdesk/rag](agentdesk/rag/) | Policy ingestion, retrieval and evaluation |
+| [agentdesk/db](agentdesk/db/) | Schema and PostgreSQL repositories |
 | [data/evaluation](data/evaluation/) | Labeled policy queries, negative examples and a holdout set |
 | [tests](tests/) | API, agent, retrieval and database tests |
 
@@ -123,7 +123,7 @@ The live test needs Ollama and a seeded PostgreSQL database accessible from the 
 RUN_CHAT_LIVE=1 python -m unittest discover -s tests -p test_chat_live.py
 ```
 
-Use the [retrieval evaluation](resolvepilot/rag/evaluation.py) to compare filter
+Use the [retrieval evaluation](agentdesk/rag/evaluation.py) to compare filter
 settings and inspect which relevant sections drop out after reranking.
 
 ## Current limitations

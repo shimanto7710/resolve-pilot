@@ -1,4 +1,4 @@
-"""ResolvePilot PostgreSQL tables."""
+"""AgentDesk PostgreSQL tables."""
 
 from contextlib import nullcontext
 

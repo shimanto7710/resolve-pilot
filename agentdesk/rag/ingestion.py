@@ -8,7 +8,7 @@ from psycopg import Connection
 
 from langchain_core.documents import Document
 
-from resolvepilot.db.policies import PostgresPolicyRepository
+from agentdesk.db.policies import PostgresPolicyRepository
 from .data_process import DocumentProcessor
 
 
@@ -50,7 +50,7 @@ class PolicyIngestionService:
         # Serialize ingestion jobs; readers only see a complete committed batch.
         transaction = self.target.db.connect() if connection is None else nullcontext(connection)
         with transaction as conn:
-            conn.execute("SELECT pg_advisory_xact_lock(hashtext('resolvepilot.policy_sync'))")
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext('agentdesk.policy_sync'))")
             return [self._sync_one(conn, doc) for doc in by_id.values()]
 
     def _sync_one(self, conn, doc: Document) -> SyncResult:

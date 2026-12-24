@@ -10,9 +10,9 @@ from langgraph.errors import GraphRecursionError
 from ollama import ResponseError
 from psycopg import OperationalError
 
-from resolvepilot.app.schemas import ChatRequest, ChatResponse
-from resolvepilot.db.tickets import Ticket
-from resolvepilot.new_agent.session import AgentSession
+from agentdesk.app.schemas import ChatRequest, ChatResponse
+from agentdesk.db.tickets import Ticket
+from agentdesk.new_agent.session import AgentSession
 
 router = APIRouter(tags=["Chat"])
 logger = logging.getLogger(__name__)

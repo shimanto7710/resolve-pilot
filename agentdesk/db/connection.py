@@ -82,7 +82,7 @@ def database_from_env(*, prompt: bool | None = None) -> Database:
     return Database(DatabaseConfig(
         host=settings.get("PGHOST") or "localhost",
         port=int(settings.get("PGPORT") or "5432"),
-        dbname=settings.get("PGDATABASE") or "resolvepilot",
+        dbname=settings.get("PGDATABASE") or "agentdesk",
         user=settings.get("PGUSER") or "postgres",
         password=password,
     ))

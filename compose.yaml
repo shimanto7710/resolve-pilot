@@ -1,12 +1,12 @@
-name: resolvepilot
+name: agentdesk
 
-x-resolvepilot: &resolvepilot
-  image: resolvepilot:local
+x-agentdesk: &agentdesk
+  image: agentdesk-api:local
   build: .
   environment:
     PGHOST: db
     PGPORT: "5432"
-    PGDATABASE: ${PGDATABASE:-resolvepilot}
+    PGDATABASE: ${PGDATABASE:-agentdesk}
     PGUSER: ${PGUSER:-postgres}
     PGPASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
     OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
@@ -15,7 +15,7 @@ services:
   db:
     image: pgvector/pgvector:pg18
     environment:
-      POSTGRES_DB: ${PGDATABASE:-resolvepilot}
+      POSTGRES_DB: ${PGDATABASE:-agentdesk}
       POSTGRES_USER: ${PGUSER:-postgres}
       POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
     volumes:
@@ -32,21 +32,21 @@ services:
       retries: 30
 
   setup:
-    <<: *resolvepilot
+    <<: *agentdesk
     command: ["python", "setup_db.py"]
     depends_on:
       db:
         condition: service_healthy
 
   app:
-    <<: *resolvepilot
+    <<: *agentdesk
     depends_on:
       setup:
         condition: service_completed_successfully
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     volumes:
-      - model_cache:/home/resolvepilot/.cache/huggingface
+      - model_cache:/home/agentdesk/.cache/huggingface
     healthcheck:
       test:
         [

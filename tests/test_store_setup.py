@@ -7,12 +7,12 @@ from unittest.mock import Mock
 from uuid import UUID
 
 from psycopg.errors import ForeignKeyViolation, CheckViolation
-from resolvepilot.db.history import PostgresHistoryRepository
+from agentdesk.db.history import PostgresHistoryRepository
 
-from resolvepilot.db.connection import database_from_env
-from resolvepilot.db.orders import LookupStatus, PostgresOrderRepository
-from resolvepilot.db.schema import create_store_tables
-from resolvepilot.db.seed import seed_store
+from agentdesk.db.connection import database_from_env
+from agentdesk.db.orders import LookupStatus, PostgresOrderRepository
+from agentdesk.db.schema import create_store_tables
+from agentdesk.db.seed import seed_store
 
 
 @unittest.skipUnless(os.getenv("RUN_PG_TESTS") == "1", "Requires disposable PostgreSQL")

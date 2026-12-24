@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from resolvepilot.app.main import app
+from agentdesk.app.main import app
 
 
 @unittest.skipUnless(os.getenv("RUN_CHAT_LIVE") == "1", "Requires Ollama and seeded PostgreSQL")
@@ -48,7 +48,7 @@ class LiveChatTests(unittest.TestCase):
         reply = send(demo, "Please check the delivery status of my order ORD-1001.")
         self.assertIn("keyboard", reply.lower())
         self.assertEqual(app.state.tickets.get(**demo).order_id, "ORD-1001")
-        from resolvepilot.rag import PolicyRAG
+        from agentdesk.rag import PolicyRAG
         search = PolicyRAG.search
         with patch.object(PolicyRAG, "search", autospec=True, side_effect=search) as spy:
             send(demo, "What is your company policy for overdue deliveries? Please check your policies.")

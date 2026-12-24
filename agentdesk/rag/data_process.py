@@ -12,7 +12,7 @@ from langchain_text_splitters import MarkdownHeaderTextSplitter
 from .rag_settings import RAGSettings
 
 if TYPE_CHECKING:
-    from resolvepilot.db.policies import PostgresPolicyRepository
+    from agentdesk.db.policies import PostgresPolicyRepository
 
 
 class ProcessedDocuments(NamedTuple):

@@ -6,7 +6,7 @@ from langchain_core.tools import BaseTool
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode, tools_condition
 
-from resolvepilot.new_agent.llm_service import LLMService
+from agentdesk.new_agent.llm_service import LLMService
 
 from .agent_state import AgentState
 

@@ -3,8 +3,8 @@ from langchain_core.tools import BaseTool, tool
 from langgraph.prebuilt import ToolRuntime
 from langgraph.types import Command
 
-from resolvepilot.db.orders import LookupStatus, PostgresOrderRepository
-from resolvepilot.rag import PolicyRAG
+from agentdesk.db.orders import LookupStatus, PostgresOrderRepository
+from agentdesk.rag import PolicyRAG
 
 from .agent_state import VerifiedOrder
 

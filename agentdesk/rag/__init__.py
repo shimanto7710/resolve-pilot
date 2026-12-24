@@ -1,4 +1,4 @@
-"""Policy retrieval for ResolvePilot."""
+"""Policy retrieval for AgentDesk."""
 
 from .pipeline import PolicyRAG, PolicyRetriever
 

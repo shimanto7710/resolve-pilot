@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException, Request, status
 from psycopg import OperationalError
 
-from resolvepilot.app.schemas import CreateTicketRequest
-from resolvepilot.db.tickets import PostgresTicketRepository, Ticket
+from agentdesk.app.schemas import CreateTicketRequest
+from agentdesk.db.tickets import PostgresTicketRepository, Ticket
 
 router = APIRouter(prefix="/tickets", tags=["Tickets"])
 

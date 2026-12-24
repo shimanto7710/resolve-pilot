@@ -9,12 +9,12 @@ from uuid import uuid4
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
-from resolvepilot.db.connection import database_from_env
-from resolvepilot.db.policies import PostgresPolicyRepository
-from resolvepilot.db.schema import create_policy_tables
-from resolvepilot.rag.ingestion import PolicyIngestionService
-from resolvepilot.rag.data_process import DocumentProcessor
-from resolvepilot.rag.rag_settings import RAGSettings
+from agentdesk.db.connection import database_from_env
+from agentdesk.db.policies import PostgresPolicyRepository
+from agentdesk.db.schema import create_policy_tables
+from agentdesk.rag.ingestion import PolicyIngestionService
+from agentdesk.rag.data_process import DocumentProcessor
+from agentdesk.rag.rag_settings import RAGSettings
 
 
 class CountingEmbeddings(Embeddings):

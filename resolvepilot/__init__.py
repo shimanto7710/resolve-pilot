@@ -1,1 +1,0 @@
-"""ResolvePilot application components."""

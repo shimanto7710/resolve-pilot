@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "resolvepilot"
+name = "agentdesk"
 version = "0.1.0"
-description = "ResolvePilot customer support agent and policy retrieval"
+description = "AgentDesk customer support agent and policy retrieval"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.135,<1",
@@ -28,7 +28,7 @@ dependencies = [
 py-modules = ["setup_agent", "setup_db"]
 
 [tool.setuptools.packages.find]
-include = ["resolvepilot*"]
+include = ["agentdesk*"]
 
 [project.optional-dependencies]
 db = ["psycopg[binary]>=3.2,<4", "python-dotenv>=1,<2"]

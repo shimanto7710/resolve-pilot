@@ -7,10 +7,10 @@ from pathlib import Path
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
-from resolvepilot.rag import PolicyRAG, PolicyRetriever
-from resolvepilot.rag.evaluation import RetrievalEvaluator
-from resolvepilot.rag.relevance_filter import RelevanceFilter
-from resolvepilot.rag.rag_settings import RAGSettings
+from agentdesk.rag import PolicyRAG, PolicyRetriever
+from agentdesk.rag.evaluation import RetrievalEvaluator
+from agentdesk.rag.relevance_filter import RelevanceFilter
+from agentdesk.rag.rag_settings import RAGSettings
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -26,8 +26,8 @@ class TestEmbeddings(Embeddings):
 class PolicyRetrievalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with patch("resolvepilot.rag.data_process.OllamaEmbeddings", return_value=TestEmbeddings()), \
-             patch("resolvepilot.rag.reranker.Reranker.__init__", return_value=None):
+        with patch("agentdesk.rag.data_process.OllamaEmbeddings", return_value=TestEmbeddings()), \
+             patch("agentdesk.rag.reranker.Reranker.__init__", return_value=None):
             cls.rag = PolicyRAG.from_directory(DATA / "policies")
 
         def predict(pairs):

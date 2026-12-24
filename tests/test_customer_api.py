@@ -5,13 +5,13 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from psycopg import OperationalError
 
-from resolvepilot.app.main import app
-from resolvepilot.db.customers import Customer
+from agentdesk.app.main import app
+from agentdesk.db.customers import Customer
 
 
 class CustomerApiTests(unittest.TestCase):
     def setUp(self):
-        self.enterContext(patch("resolvepilot.app.main.setup_agent", return_value=(Mock(), Mock())))
+        self.enterContext(patch("agentdesk.app.main.setup_agent", return_value=(Mock(), Mock())))
         self.client = self.enterContext(TestClient(app))
         self.create = self.enterContext(patch.object(app.state.customers, "create"))
         self.body = {"name": "Sam", "email": "sam@example.com"}

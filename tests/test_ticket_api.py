@@ -6,13 +6,13 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 from psycopg import OperationalError
 
-from resolvepilot.app.main import app
-from resolvepilot.db.tickets import Ticket
+from agentdesk.app.main import app
+from agentdesk.db.tickets import Ticket
 
 
 class TicketApiTests(unittest.TestCase):
     def setUp(self):
-        startup = patch("resolvepilot.app.main.setup_agent", return_value=(Mock(), Mock()))
+        startup = patch("agentdesk.app.main.setup_agent", return_value=(Mock(), Mock()))
         startup.start()
         self.addCleanup(startup.stop)
         self.client = self.enterContext(TestClient(app))
